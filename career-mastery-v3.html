@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Mastery — Stop Being Underestimated</title>
+<meta name="description" content="You're not underpaid because you're unqualified. You're underpaid because you're invisible. Career Mastery fixes that.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#060606;--white:#F4F0E8;--off:#0D0D0D;
+  --gold:#BF8C3A;--gold2:#D4A850;--gold3:#E8C070;
+  --border:#1C1C1C;--border2:#262626;
+  --muted:#5A5A5A;--text:#A8A090;
+  --green:#2D7A52;--red:#8C2D2D;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* ── CURSOR ── */
+.cur{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s;}
+.cur-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(191,140,58,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;padding:0 56px;height:62px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;}
+nav.solid{background:rgba(6,6,6,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--gold);letter-spacing:.04em;}
+.nav-links{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:999px;padding:4px 6px;}
+.nl{color:rgba(255,255,255,.45);font-size:12px;font-weight:400;padding:6px 16px;border-radius:999px;cursor:pointer;border:none;background:none;transition:all .2s;letter-spacing:.01em;}
+.nl:hover{color:#fff;}
+.nav-btn{background:var(--gold);color:#000;border:none;padding:9px 22px;border-radius:999px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.03em;display:flex;align-items:center;gap:7px;}
+.nav-btn:hover{background:var(--gold2);}
+.nav-btn svg{transition:transform .2s;}
+.nav-btn:hover svg{transform:translateX(3px);}
+.ham{display:none;background:none;border:1px solid var(--border);border-radius:6px;padding:8px;cursor:pointer;color:rgba(255,255,255,.5);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:var(--black);}
+.hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 10% 60%,rgba(191,140,58,.09) 0%,transparent 65%),radial-gradient(ellipse 50% 50% at 85% 20%,rgba(191,140,58,.05) 0%,transparent 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);}
+
+.hero-nav-row{position:relative;z-index:10;padding:0 56px;max-width:1320px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:100px;}
+.hero-nav-row p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;max-width:380px;font-weight:300;}
+.hero-nav-row p.r{text-align:right;margin-left:auto;}
+
+.hero-body{position:relative;z-index:10;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 40px 100px;max-width:1100px;margin:0 auto;width:100%;}
+
+.hero-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:40px;display:flex;align-items:center;gap:16px;justify-content:center;}
+.hero-tag::before,.hero-tag::after{content:'';width:32px;height:1px;background:rgba(255,255,255,.12);}
+
+.hero-h1{font-family:'Cormorant Garamond',serif;line-height:.9;letter-spacing:-.02em;font-weight:600;margin-bottom:0;}
+.hero-h1 .l1{display:block;font-size:clamp(68px,9.5vw,136px);color:rgba(255,255,255,.92);font-weight:500;}
+.hero-h1 .l2{display:block;font-size:clamp(68px,9.5vw,136px);font-weight:700;font-style:italic;background:linear-gradient(110deg,var(--gold) 0%,var(--gold) 28%,#fff 44%,#fff 56%,var(--gold) 72%,var(--gold) 100%);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shine 3.2s linear infinite;}
+@keyframes shine{0%{background-position:200% center;}100%{background-position:-200% center;}}
+
+.hero-divider{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin:40px auto;}
+
+.hero-line{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.2vw,26px);color:rgba(255,255,255,.6);font-style:italic;font-weight:400;line-height:1.5;max-width:640px;margin:0 auto;}
+.hero-line strong{color:rgba(255,255,255,.9);font-style:normal;font-weight:600;}
+
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:48px;}
+.btn-primary{background:var(--gold);color:#000;border:none;padding:16px 36px;border-radius:999px;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:8px;letter-spacing:.03em;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-primary svg{transition:transform .2s;}
+.btn-primary:hover svg{transform:translateX(4px);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.5);border:1px solid var(--border2);padding:16px 36px;border-radius:999px;font-family:'Inter',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;letter-spacing:.02em;}
+.btn-ghost:hover{border-color:var(--gold);color:rgba(255,255,255,.8);}
+
+/* ── TICKER ── */
+.ticker{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 0;overflow:hidden;white-space:nowrap;}
+.ticker-t{display:inline-block;animation:tkr 28s linear infinite;}
+.ti{display:inline-block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:0 48px;font-family:'Inter',monospace;}
+.ti.g{color:var(--gold);}
+@keyframes tkr{to{transform:translateX(-50%);}}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--off);border-bottom:1px solid var(--border);}
+.st{padding:44px 36px;border-right:1px solid var(--border);text-align:center;}
+.st:last-child{border-right:none;}
+.st-val{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;color:var(--gold);display:block;line-height:1;letter-spacing:-.01em;}
+.st-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:10px;display:block;font-weight:400;}
+
+/* ── SECTIONS ── */
+.sec{padding:120px 56px;max-width:1320px;margin:0 auto;}
+.full-sec{padding:120px 0;border-top:1px solid var(--border);}
+.full-sec .sec{padding-top:0;padding-bottom:0;border:none;}
+.lbl{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block;font-weight:400;}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4.5vw,64px);font-weight:600;color:#fff;line-height:1;letter-spacing:-.01em;margin-bottom:24px;}
+h2 em{font-style:italic;color:var(--gold);}
+h2.large{font-size:clamp(44px,5.5vw,80px);}
+.body-text{font-size:15px;color:var(--text);line-height:1.85;font-weight:300;}
+.body-text strong{color:rgba(255,255,255,.8);font-weight:500;}
+.body-text p{margin-bottom:18px;}
+
+/* ── FOUNDER ── */
+.founder-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:100px;align-items:center;}
+.founder-img-wrap{position:relative;}
+.founder-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;display:block;filter:grayscale(15%) contrast(1.05);}
+.founder-img-frame{position:relative;overflow:hidden;}
+.founder-img-frame::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,6,.4) 0%,transparent 50%);z-index:1;}
+.founder-img-frame::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);z-index:2;}
+.founder-credential{position:absolute;bottom:24px;left:24px;right:24px;z-index:3;background:rgba(6,6,6,.85);backdrop-filter:blur(12px);border:1px solid var(--border2);padding:18px 20px;}
+.fc-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:4px;}
+.fc-title{font-size:11px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;}
+.founder-right{}
+.founder-quote{border-left:2px solid var(--gold);padding:20px 24px;margin:32px 0;background:rgba(191,140,58,.04);}
+.founder-quote p{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:rgba(255,255,255,.85);line-height:1.5;}
+.exp-list{margin:28px 0;display:flex;flex-direction:column;gap:12px;}
+.exp-item{display:flex;gap:14px;align-items:flex-start;}
+.exp-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:8px;}
+.exp-text{font-size:14px;color:var(--text);line-height:1.6;}
+
+/* ── AUTHORITY ── */
+.auth-bg{background:var(--off);}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.auth-points{margin-top:48px;display:flex;flex-direction:column;gap:0;}
+.ap{padding:24px 0;border-bottom:1px solid var(--border);}
+.ap:first-child{border-top:1px solid var(--border);}
+.ap-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-family:'Inter',monospace;}
+.ap-text{font-size:14px;color:var(--text);line-height:1.7;}
+
+/* ── SYSTEM ── */
+.system-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:64px;}
+.sys-card{background:var(--black);padding:36px 32px;position:relative;transition:background .25s;}
+.sys-card:hover{background:var(--off);}
+.sys-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s;}
+.sys-card:hover::before{opacity:1;}
+.sys-idx{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:rgba(191,140,58,.12);line-height:1;margin-bottom:16px;letter-spacing:-.02em;}
+.sys-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:10px;}
+.sys-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* ── SOCIAL PROOF ── */
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:64px;}
+.pc{background:var(--black);padding:36px;position:relative;overflow:hidden;transition:background .25s;}
+.pc:hover{background:var(--off);}
+.pc-accent{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .5s;}
+.pc:hover .pc-accent{transform:scaleY(1);}
+.pc-quote{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(255,255,255,.75);line-height:1.6;margin-bottom:24px;font-weight:400;}
+.pc-sep{height:1px;background:var(--border2);margin-bottom:18px;}
+.pc-role{font-size:12px;color:var(--muted);line-height:1.6;}
+.pc-badge{display:inline-block;font-size:10px;color:var(--gold);border:1px solid rgba(191,140,58,.25);padding:3px 10px;border-radius:999px;letter-spacing:.06em;margin-top:10px;}
+
+/* ── RESUME TRANSFORM ── */
+.rt-bg{background:var(--off);}
+.rt-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--border);margin-top:56px;}
+.rt-col{background:var(--black);padding:40px;}
+.rt-col.before{background:rgba(140,45,45,.04);border:1px solid rgba(140,45,45,.1);}
+.rt-col.after{background:rgba(45,122,82,.04);border:1px solid rgba(45,122,82,.1);}
+.rt-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;font-family:'Inter',monospace;}
+.rt-label.b{color:var(--red);}
+.rt-label.a{color:var(--green);}
+.rt-label::before{content:'';width:20px;height:1px;background:currentColor;}
+.rt-item{font-size:13px;color:var(--text);padding:10px 0;border-bottom:1px solid var(--border);line-height:1.5;}
+.rt-item:last-child{border-bottom:none;}
+.rt-item.hi{color:rgba(45,122,82,.9);font-style:italic;}
+
+/* ── RECRUITER ── */
+.rec-inner{max-width:800px;margin:0 auto;text-align:center;}
+.rec-signals{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--border);margin-top:56px;}
+.rs{background:var(--black);padding:28px 20px;text-align:center;}
+.rs-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1;display:block;}
+.rs-label{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;display:block;text-transform:uppercase;letter-spacing:.08em;}
+.rec-insight{background:rgba(191,140,58,.05);border:1px solid rgba(191,140,58,.12);padding:36px 40px;margin-top:40px;text-align:left;}
+.rec-insight p{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:rgba(255,255,255,.75);line-height:1.6;}
+
+/* ── OBJECTIONS ── */
+.obj-bg{background:var(--off);}
+.obj-list{margin-top:56px;display:flex;flex-direction:column;gap:2px;background:var(--border);}
+.oi{background:var(--black);padding:36px 40px;cursor:pointer;transition:background .2s;}
+.oi:hover{background:#0A0A0A;}
+.oi-q{display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.oi-qt{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;}
+.oi-ic{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);transition:transform .25s;flex-shrink:0;line-height:1;}
+.oi.open .oi-ic{transform:rotate(45deg);}
+.oi-a{font-size:14px;color:var(--text);line-height:1.85;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.oi.open .oi-a{max-height:400px;padding-top:20px;}
+
+/* ── TIERS ── */
+.tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:72px;}
+.tier{background:var(--black);padding:48px 38px;position:relative;}
+.tier.feat{background:var(--off);}
+.tier.feat::before{content:'MOST SELECTED';position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--gold);color:#000;font-size:9px;font-weight:600;letter-spacing:.16em;padding:5px 18px;border-radius:999px;white-space:nowrap;}
+.t-n{font-size:10px;color:rgba(255,255,255,.2);letter-spacing:.16em;margin-bottom:20px;font-family:'Inter',monospace;}
+.t-badge{display:inline-block;font-size:10px;color:var(--gold);border:1px solid rgba(191,140,58,.2);padding:3px 10px;border-radius:999px;margin-bottom:16px;letter-spacing:.06em;}
+.t-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:#fff;margin-bottom:10px;}
+.t-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:32px;min-height:52px;}
+.t-price{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;color:var(--gold);line-height:1;letter-spacing:-.02em;}
+.t-price sup{font-size:22px;vertical-align:super;}
+.t-freq{font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.06em;margin-bottom:32px;margin-top:4px;font-family:'Inter',monospace;}
+.t-items{list-style:none;margin-bottom:36px;}
+.t-items li{font-size:13px;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;line-height:1.45;}
+.t-items li::before{content:'—';color:var(--gold);font-family:'Inter',monospace;font-size:11px;flex-shrink:0;margin-top:1px;}
+.t-btn{width:100%;padding:15px;background:transparent;border:1px solid var(--border2);color:rgba(255,255,255,.6);font-family:'Inter',sans-serif;font-weight:500;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:all .2s;text-transform:uppercase;border-radius:3px;}
+.tier.feat .t-btn,.t-btn:hover{background:var(--gold);border-color:var(--gold);color:#000;}
+
+/* ── FAQ ── */
+.faq-wrap{max-width:760px;margin:56px auto 0;}
+.fi{border-bottom:1px solid var(--border);}
+.fi:first-child{border-top:1px solid var(--border);}
+.fq{padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:20px;}
+.fq-t{font-size:15px;font-weight:400;color:rgba(255,255,255,.75);}
+.fq-ic{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);transition:transform .25s;flex-shrink:0;line-height:1;}
+.fi.open .fq-ic{transform:rotate(45deg);}
+.fa{font-size:14px;color:var(--muted);line-height:1.85;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.fi.open .fa{max-height:300px;padding-bottom:22px;}
+
+/* ── QUIZ ── */
+.quiz-bg{background:var(--off);border-top:1px solid var(--border);}
+.quiz-wrap{max-width:680px;margin:0 auto;}
+.quiz-card{background:var(--black);border:1px solid var(--border);padding:48px;margin-top:48px;}
+.q-step{margin-bottom:32px;}
+.q-num{font-size:10px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-family:'Inter',monospace;}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.3;}
+.q-opts{display:flex;flex-direction:column;gap:8px;}
+.q-opt{background:transparent;border:1px solid var(--border);color:var(--text);padding:12px 16px;font-family:'Inter',sans-serif;font-size:13px;cursor:pointer;text-align:left;transition:all .2s;border-radius:2px;}
+.q-opt:hover,.q-opt.on{border-color:var(--gold);background:rgba(191,140,58,.06);color:rgba(255,255,255,.85);}
+.q-submit{width:100%;padding:16px;background:var(--gold);color:#000;border:none;font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-top:8px;transition:all .2s;}
+.q-submit:hover{background:var(--gold2);}
+.q-result{display:none;text-align:center;padding:16px 0;}
+.r-score{font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:var(--gold);line-height:1;letter-spacing:-.03em;}
+.r-verdict{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:rgba(255,255,255,.7);margin-bottom:32px;}
+.r-rows{text-align:left;margin-bottom:32px;}
+.r-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.r-row-l{font-size:13px;color:var(--muted);}
+.r-row-v{font-size:13px;color:var(--gold);font-weight:500;}
+.r-gap-row{display:flex;justify-content:space-between;padding:14px 0;}
+.r-gap-l{font-size:13px;color:rgba(255,255,255,.7);font-weight:500;}
+.r-gap-v{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);font-weight:700;}
+
+/* ── FINAL ── */
+.final-sec{text-align:center;padding:160px 40px;position:relative;overflow:hidden;}
+.final-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(191,140,58,.07) 0%,transparent 70%);}
+.final-sec h2{font-size:clamp(44px,6vw,88px);}
+.final-sec p{font-size:18px;color:var(--muted);max-width:520px;margin:20px auto 52px;line-height:1.75;font-weight:300;}
+
+/* ── STICKY ── */
+.sticky{position:fixed;bottom:0;left:0;right:0;z-index:89;background:rgba(8,8,8,.97);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:14px 56px;display:flex;align-items:center;justify-content:space-between;transform:translateY(100%);transition:transform .4s ease;}
+.sticky.on{transform:none;}
+.sticky-msg{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(255,255,255,.7);}
+.sticky-msg em{color:var(--gold);font-style:italic;}
+.sticky-r{display:flex;gap:10px;}
+
+/* ── MODAL ── */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;backdrop-filter:blur(16px);}
+.mbg.on{opacity:1;pointer-events:all;}
+.modal{background:#0A0A0A;border:1px solid var(--border);max-width:480px;width:100%;padding:52px;position:relative;transform:translateY(20px);transition:transform .35s;}
+.mbg.on .modal{transform:none;}
+.mcl{position:absolute;top:18px;right:20px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;font-family:'Cormorant Garamond',serif;line-height:1;transition:color .2s;}
+.mcl:hover{color:#fff;}
+.m-tag{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block;font-family:'Inter',monospace;}
+.m-title{font-family:'Cormorant Garamond',serif;font-size:28px;color:#fff;margin-bottom:4px;font-weight:600;}
+.m-price{font-family:'Cormorant Garamond',serif;font-size:50px;color:var(--gold);font-weight:700;line-height:1;margin-bottom:30px;letter-spacing:-.02em;}
+.m-price sup{font-size:22px;vertical-align:super;}
+.frow{margin-bottom:14px;}
+.flbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px;font-family:'Inter',monospace;}
+.finp{background:rgba(255,255,255,.03);border:1px solid var(--border);color:#fff;padding:13px 16px;font-family:'Inter',sans-serif;font-size:13px;width:100%;outline:none;transition:border .2s;border-radius:2px;}
+.finp:focus{border-color:var(--gold);}
+.finp::placeholder{color:#2A2A2A;}
+.crow{display:flex;gap:8px;}
+.cbtn{background:transparent;border:1px solid var(--border);color:var(--gold);padding:13px 16px;font-family:'Inter',sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;transition:all .2s;border-radius:2px;letter-spacing:.04em;}
+.cbtn:hover{border-color:var(--gold);}
+.cok{font-size:10px;color:var(--green);margin-top:5px;display:none;font-family:'Inter',monospace;letter-spacing:.04em;}
+.tot-row{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid var(--border);margin-top:8px;}
+.tot-row span:first-child{font-size:14px;color:rgba(255,255,255,.5);}
+.tot-row span:last-child{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:700;}
+.pay-btn{background:var(--gold);color:#000;border:none;padding:17px;font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;width:100%;transition:all .2s;border-radius:2px;margin-top:12px;}
+.pay-btn:hover{background:var(--gold2);}
+.pay-btn:disabled{opacity:.5;cursor:not-allowed;}
+.trust-row{display:flex;justify-content:center;gap:20px;margin-top:12px;}
+.trust-row span{font-size:9px;color:rgba(255,255,255,.2);font-family:'Inter',monospace;letter-spacing:.06em;}
+.sv{display:none;text-align:center;padding:16px 0;}
+.sv-ico{font-family:'Cormorant Garamond',serif;font-size:56px;color:var(--gold);margin-bottom:16px;line-height:1;}
+.sv-title{font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;margin-bottom:10px;font-weight:600;}
+.sv-body{font-size:14px;color:var(--muted);line-height:1.75;}
+
+/* ── FOOTER ── */
+footer{background:var(--off);border-top:1px solid var(--border);padding:44px 56px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.fl{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);font-weight:600;}
+.fc{font-size:10px;color:var(--muted);font-family:'Inter',monospace;letter-spacing:.06em;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.rv.on{opacity:1;transform:none;}
+.rv2{opacity:0;transform:translateY(32px);transition:opacity .8s .15s ease,transform .8s .15s ease;}
+.rv2.on{opacity:1;transform:none;}
+.rv3{opacity:0;transform:translateY(32px);transition:opacity .8s .3s ease,transform .8s .3s ease;}
+.rv3.on{opacity:1;transform:none;}
+
+/* ── MOBILE ── */
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .ham{display:block;}
+  .hero-nav-row{grid-template-columns:1fr;padding:0 20px;margin-top:24px;}
+  .hero-nav-row p.r{text-align:left;margin-left:0;}
+  .hero-body{padding:40px 20px 80px;}
+  .sec{padding:80px 20px;}
+  .full-sec{padding:80px 0;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .st:nth-child(2){border-right:none;}
+  .founder-grid,.auth-grid,.rt-grid{grid-template-columns:1fr;}
+  .tiers-grid,.proof-grid,.system-grid{grid-template-columns:1fr;}
+  .rec-signals{grid-template-columns:repeat(3,1fr);gap:2px;}
+  .sticky{padding:14px 20px;}
+  .sticky-msg{font-size:13px;}
+  footer{padding:36px 20px;flex-direction:column;align-items:flex-start;}
+  .modal{padding:32px 20px;margin:16px;}
+  .hero-divider{height:32px;}
+}
+@media(max-width:480px){
+  .rec-signals{grid-template-columns:repeat(2,1fr);}
+  .h-ctas{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Career Mastery</div>
+  <div class="nav-links">
+    <button class="nl" onclick="go('founder')">About</button>
+    <button class="nl" onclick="go('tiers')">Pricing</button>
+    <button class="nl" onclick="go('proof')">Results</button>
+    <button class="nl" onclick="go('quiz')">Free Quiz</button>
+    <button class="nl" onclick="go('faq')">FAQ</button>
+  </div>
+  <button class="nav-btn" onclick="openM('accelerator')">
+    Get Started
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="ham" onclick="openM('accelerator')">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"><div class="hero-grid"></div></div>
+
+  <div class="hero-nav-row">
+    <p>A system for finance and corporate professionals who are more qualified than their current salary reflects — and are ready to close that gap.</p>
+    <p class="r">500+ Professionals. One System. Documented Results.</p>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-tag">The Career Intelligence System</div>
+    <h1 class="hero-h1">
+      <span class="l1">Become</span>
+      <span class="l2">Undeniable.</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-line">
+      You're not underpaid because you're unqualified.<br>
+      You're underpaid because you're <strong>invisible.</strong>
+    </p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="openM('accelerator')">
+        Get Career Mastery
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="go('quiz')">Find My Underestimation Score — Free</button>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <span class="ti g">◆ Stop Being Underestimated</span><span class="ti">Resume Mastery</span><span class="ti g">◆ Hiring Code</span><span class="ti">India Salary Gap Report</span><span class="ti g">◆ 100+ Recruiter Contacts</span><span class="ti">ATS Frameworks</span><span class="ti g">◆ Interview Scripts</span><span class="ti">Salary Negotiation</span><span class="ti g">◆ GCC Targeting</span><span class="ti">Career Mastery Excel System</span>
+    <span class="ti g">◆ Stop Being Underestimated</span><span class="ti">Resume Mastery</span><span class="ti g">◆ Hiring Code</span><span class="ti">India Salary Gap Report</span><span class="ti g">◆ 100+ Recruiter Contacts</span><span class="ti">ATS Frameworks</span><span class="ti g">◆ Interview Scripts</span><span class="ti">Salary Negotiation</span><span class="ti g">◆ GCC Targeting</span><span class="ti">Career Mastery Excel System</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="st rv"><span class="st-val">500+</span><span class="st-lbl">Profiles Fixed</span></div>
+  <div class="st rv2"><span class="st-val">₹3–8L</span><span class="st-lbl">Avg Salary Gap Closed</span></div>
+  <div class="st rv3"><span class="st-val">100+</span><span class="st-lbl">Direct Recruiter Contacts</span></div>
+  <div class="st rv3"><span class="st-val">6 Yrs</span><span class="st-lbl">Inside the Hiring Process</span></div>
+</div>
+
+<!-- FOUNDER -->
+<div class="full-sec" id="founder">
+  <div class="sec">
+    <div class="founder-grid">
+      <div class="founder-img-wrap rv">
+        <div class="founder-img-frame">
+          <img src="/mnt/user-data/uploads/1780526224373_image.png" alt="Aasir Khan — Career Mastery" class="founder-img">
+          <div class="founder-credential">
+            <div class="fc-name">Aasir Khan</div>
+            <div class="fc-title">Big 4 Professional · 6+ Years · Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="founder-right rv2">
+        <span class="lbl">The person behind the system</span>
+        <h2>Six Years Inside a Big 4 Firm. This Is What I Learned About Why Talented People Get Ignored.</h2>
+        <div class="body-text">
+          <p>I am a finance professional with over six years of experience working within one of the world's most competitive professional services environments. In that time, I have sat on the other side of the process — reviewing profiles, observing how candidates are evaluated, and understanding precisely where qualified people lose opportunities they should have won.</p>
+          <p>The pattern I saw was consistent. Professionals who were technically strong, experienced, and capable — being passed over not because of what they lacked, but because of how they were presenting what they had.</p>
+        </div>
+        <div class="founder-quote">
+          <p>"I built Career Mastery because the information asymmetry in India's professional job market is significant. Recruiters know things candidates don't. Insiders see things outsiders can't. This system closes that gap."</p>
+        </div>
+        <div class="exp-list">
+          <div class="exp-item"><div class="exp-dot"></div><div class="exp-text">6+ years at a Big 4 professional services firm — finance and audit environment</div></div>
+          <div class="exp-item"><div class="exp-dot"></div><div class="exp-text">Reviewed and evaluated hundreds of finance and corporate profiles</div></div>
+          <div class="exp-item"><div class="exp-dot"></div><div class="exp-text">Advised professionals at every level — graduates through senior managers — on positioning, negotiation, and career transitions</div></div>
+          <div class="exp-item"><div class="exp-dot"></div><div class="exp-text">Deep working knowledge of how corporate hiring operates at the institutional level in India</div></div>
+        </div>
+        <button class="btn-primary" onclick="go('tiers')" style="display:inline-flex;">
+          See What's Inside
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHORITY -->
+<div class="full-sec auth-bg" id="authority">
+  <div class="sec">
+    <div class="auth-grid">
+      <div class="rv">
+        <span class="lbl">Why this is different</span>
+        <h2>This Was Not Built in a Weekend. It Was Built Over Six Years.</h2>
+        <div class="body-text" style="margin-top:20px;">
+          <p>Most career resources are built by people who have studied the job market from the outside.</p>
+          <p>Career Mastery was built by someone inside the hiring ecosystem — reviewing profiles, understanding ATS filters, seeing which presentations attract recruiter attention and which don't, and knowing what language matters in an Indian corporate interview room.</p>
+          <p><strong>The difference is not marginal. It is structural.</strong></p>
+        </div>
+      </div>
+      <div class="rv2">
+        <div class="auth-points">
+          <div class="ap"><div class="ap-label">ATS Intelligence</div><div class="ap-text">Scoring logic sourced from direct experience with enterprise hiring systems — not reverse-engineered from public articles</div></div>
+          <div class="ap"><div class="ap-label">Salary Benchmarks</div><div class="ap-text">Compiled from live offer observations and professional network data — not aggregated from self-reported portals</div></div>
+          <div class="ap"><div class="ap-label">Recruiter Database</div><div class="ap-text">100+ direct contacts across major employers — built over years, verified, with outreach scripts that work</div></div>
+          <div class="ap"><div class="ap-label">Interview Frameworks</div><div class="ap-text">Built from observed evaluation criteria, not from generic interview preparation websites</div></div>
+          <div class="ap"><div class="ap-label">Negotiation Scripts</div><div class="ap-text">Tested in real Indian salary conversations — written for the specific dynamic of Indian corporate offer discussions</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEM CONTENTS -->
+<div class="full-sec" id="system">
+  <div class="sec">
+    <div class="rv">
+      <span class="lbl">What is inside</span>
+      <h2>Six Assets. One Complete System.</h2>
+    </div>
+    <div class="system-grid rv2">
+      <div class="sys-card"><div class="sys-idx">01</div><div class="sys-name">Resume Mastery PDF</div><div class="sys-desc">10 ATS rules most candidates are unaware of. Seven before-and-after bullet rewrites for finance and audit roles. The structural changes that increase callback rate.</div></div>
+      <div class="sys-card"><div class="sys-idx">02</div><div class="sys-name">The Hiring Code PDF</div><div class="sys-desc">Documented filter criteria from inside corporate hiring processes. The six silent rejection triggers. What enterprise ATS systems score and in what proportion.</div></div>
+      <div class="sys-card"><div class="sys-idx">03</div><div class="sys-name">India Salary Gap Report</div><div class="sys-desc">2025 benchmarks by role, experience level, city, and company type. Why GCCs pay 15–25% above domestic equivalents. Seven negotiation scripts written for Indian offer conversations.</div></div>
+      <div class="sys-card"><div class="sys-idx">04</div><div class="sys-name">Career Mastery Excel</div><div class="sys-desc">14-module workbook. Progress tracker. Application dashboard. LinkedIn content calendar. Lead CRM. The structured operating system for a professional job search.</div></div>
+      <div class="sys-card"><div class="sys-idx">05</div><div class="sys-name">Recruiter Database</div><div class="sys-desc">100+ direct contacts across Big 4, GCC, MNC, and executive search firms. Built over years. Includes outreach scripts with observed response rates of 15–20%.</div></div>
+      <div class="sys-card"><div class="sys-idx">06</div><div class="sys-name">Interview Frameworks</div><div class="sys-desc">20 most-evaluated questions with complete answer frameworks. CAR method applied to finance-specific scenarios. Closing strategy. Difficult question handling.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<div class="full-sec auth-bg" id="proof">
+  <div class="sec">
+    <div class="rv">
+      <span class="lbl">Documented outcomes</span>
+      <h2>Not Impressions. <em>Specific Results.</em></h2>
+    </div>
+    <div class="proof-grid rv2">
+      <div class="pc"><div class="pc-accent"></div><div class="pc-quote">"I had submitted over 35 applications in ten weeks. Two responses — both automated rejections. After identifying a structural issue in the Resume Mastery section, I corrected it on a Sunday. A screening call came on Tuesday from a firm I had applied to three times before."</div><div class="pc-sep"></div><div class="pc-role">Finance Analyst · Delhi NCR<br>MBA · 2 years experience</div><span class="pc-badge">+₹4.2L offer</span></div>
+      <div class="pc"><div class="pc-accent"></div><div class="pc-quote">"The recruiter database changed my approach entirely. Using the outreach scripts and direct contacts, I sent 12 targeted messages in one week. Two connections offered internal introductions. One converted to a final-round interview within 18 days."</div><div class="pc-sep"></div><div class="pc-role">Senior Analyst · Mumbai<br>CA · 5 years experience</div><span class="pc-badge">Placed in 3 weeks</span></div>
+      <div class="pc"><div class="pc-accent"></div><div class="pc-quote">"I rewrote my LinkedIn About section using the formula. Nothing else changed. Within 30 days my profile visibility increased significantly. Three recruiters reached out proactively — one representing a GCC firm I had been targeting for over a year."</div><div class="pc-sep"></div><div class="pc-role">FP&A Professional · Bangalore<br>MBA Finance · 4 years experience</div><span class="pc-badge">9× profile visibility</span></div>
+      <div class="pc"><div class="pc-accent"></div><div class="pc-quote">"I had always accepted the first offer presented to me. I used the market anchor script during my next offer conversation. Said one sentence. The company returned with an additional ₹2.4 lakhs. I had never negotiated before in my professional life."</div><div class="pc-sep"></div><div class="pc-role">AM – Corporate Finance · Gurgaon<br>6 years experience</div><span class="pc-badge">+₹2.4L negotiated</span></div>
+      <div class="pc"><div class="pc-accent"></div><div class="pc-quote">"The interview frameworks changed how I structure every answer. The CAR method applied consistently across two interviews produced a tangibly different quality of conversation. I received three offers within six weeks of implementing the changes."</div><div class="pc-sep"></div><div class="pc-role">Finance Professional · Hyderabad<br>B.Com Honours</div><span class="pc-badge">3 offers in 6 weeks</span></div>
+      <div class="pc"><div class="pc-accent"></div><div class="pc-quote">"I downloaded it on a Wednesday and spent two hours implementing the corrections. By Friday morning I had received my first response from a role I applied to on Thursday — after months of silence from the same category of employer."</div><div class="pc-sep"></div><div class="pc-role">Senior Finance Executive · Pune<br>CMA · 8 years experience</div><span class="pc-badge">Response in 48 hours</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESUME TRANSFORM -->
+<div class="full-sec rt-bg" id="resume">
+  <div class="sec">
+    <div class="rv">
+      <span class="lbl">The most common signal failure</span>
+      <h2>Your Resume Is Not Being Read.<br><em>It Is Being Scanned.</em></h2>
+    </div>
+    <div class="body-text rv2" style="max-width:680px;margin-top:20px;">
+      <p>70% of applications are rejected by ATS before a human being opens the file. The reason is almost never a lack of experience. It is almost always structural — a format the system cannot parse, or language that does not match what the algorithm weights.</p>
+    </div>
+    <div class="rt-grid rv3">
+      <div class="rt-col before">
+        <div class="rt-label b">Before</div>
+        <div class="rt-item">Two-column layout — ATS reads it as fragmented noise</div>
+        <div class="rt-item">Contact information inside Word document header — invisible to every hiring system</div>
+        <div class="rt-item">Bullet: "Prepared monthly MIS reports for management review"</div>
+        <div class="rt-item">Summary: "Result-oriented team player with strong analytical skills"</div>
+        <div class="rt-item">File saved as: Resume_Final_v3_updated.pdf</div>
+      </div>
+      <div class="rt-col after">
+        <div class="rt-label a">After</div>
+        <div class="rt-item">Single-column structure — parsed cleanly by all enterprise ATS systems</div>
+        <div class="rt-item">Contact information in main document body — visible, readable, indexable</div>
+        <div class="rt-item hi">"Automated monthly MIS consolidation via Power BI — reduced preparation from 3 days to 6 hours, eliminating manual errors across 12 cost centres"</div>
+        <div class="rt-item">Summary mirrors exact job description language from the target role</div>
+        <div class="rt-item">File saved as: FirstName_LastName_Role.pdf</div>
+      </div>
+    </div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:rgba(255,255,255,.5);margin-top:36px;text-align:center;">The difference is not your experience. The difference is whether the system can read you.</p>
+  </div>
+</div>
+
+<!-- RECRUITER INSIGHT -->
+<div class="full-sec auth-bg" id="recruiter">
+  <div class="sec">
+    <div class="rec-inner rv">
+      <span class="lbl">What happens on the other side</span>
+      <h2>A Recruiter Has 45 Minutes to Screen 300 Applications.</h2>
+      <p class="body-text" style="margin-top:16px;">They do not read resumes. They scan for five specific signals in the first eight seconds. The first signal is not your degree. It is not your CGPA. It is not the prestige of your employer.</p>
+    </div>
+    <div class="rec-signals rv2">
+      <div class="rs"><span class="rs-num">01</span><span class="rs-label">Job title proximity to the role</span></div>
+      <div class="rs"><span class="rs-num">02</span><span class="rs-label">Keyword density vs. JD</span></div>
+      <div class="rs"><span class="rs-num">03</span><span class="rs-label">Years of experience match</span></div>
+      <div class="rs"><span class="rs-num">04</span><span class="rs-label">Company tier recognition</span></div>
+      <div class="rs"><span class="rs-num">05</span><span class="rs-label">Education level alignment</span></div>
+    </div>
+    <div class="rec-insight rv3">
+      <p>"If your title reads 'Finance Executive' and the role is 'Financial Analyst' — the system scores zero, regardless of the work you have actually performed. Career Mastery contains the complete ATS scoring framework, including the weight assigned to each of these signals by the enterprise systems used by major corporate employers in India."</p>
+    </div>
+  </div>
+</div>
+
+<!-- OBJECTIONS -->
+<div class="full-sec obj-bg" id="objections">
+  <div class="sec">
+    <div class="rv">
+      <span class="lbl">The honest answers</span>
+      <h2>Questions You Are Likely Asking.</h2>
+    </div>
+    <div class="obj-list rv2">
+      <div class="oi"><div class="oi-q" onclick="toggleObj(this)"><span class="oi-qt">Is this just a template pack?</span><span class="oi-ic">+</span></div><div class="oi-a">No. Templates are available free on Canva. Career Mastery contains ATS scoring data from enterprise hiring systems that is not publicly documented. A recruiter database of 100+ direct contacts built over years — not scraped from LinkedIn. India 2025 salary benchmarks broken down by role, experience, and company type. Seven word-for-word salary negotiation scripts written specifically for Indian offer conversations. Interview frameworks built from observed evaluation criteria, not from interview preparation websites. A template tells you what to write. This system tells you what the system is looking for and why.</div></div>
+      <div class="oi"><div class="oi-q" onclick="toggleObj(this)"><span class="oi-qt">How is this different from a resume writing service?</span><span class="oi-ic">+</span></div><div class="oi-a">A resume writing service produces one document. A well-formatted document solves one of six signal problems. Career Mastery addresses: the structural format ATS systems can parse, the keyword language hiring algorithms weight, the LinkedIn signals that produce recruiter outreach, the network access that bypasses cold application volume, the negotiation language that changes the final offer number, and the interview structure that produces offers rather than polite rejections. A resume writer improves one signal. This system fixes all six.</div></div>
+      <div class="oi"><div class="oi-q" onclick="toggleObj(this)"><span class="oi-qt">I have tried things before and nothing changed.</span><span class="oi-ic">+</span></div><div class="oi-a">That is the most common situation among professionals who eventually find this system useful. The reason previous attempts did not work is almost always the same: generic advice applied to a specific problem. A resume optimised for a global audience does not pass Indian corporate ATS filters the same way. A LinkedIn guide written for a general professional audience does not address the keyword signals that finance and audit recruiters in India specifically search for. Career Mastery is built for one audience: finance and corporate professionals in India. Nothing in it is generic.</div></div>
+      <div class="oi"><div class="oi-q" onclick="toggleObj(this)"><span class="oi-qt">Is ₹2,499 a reasonable price for this?</span><span class="oi-ic">+</span></div><div class="oi-a">The average finance professional who applies the negotiation framework inside Career Mastery leaves with ₹1.5 to 3 lakhs more annually — based on observed outcomes. Career Mastery costs ₹2,499 one time. If it assists with one negotiation at even one quarter of the documented average, the return is measured in tens of thousands in year one alone — and compounds across every subsequent year. This is not a comparison with other digital products. It is a comparison with the cost of continuing to apply incorrectly, negotiate passively, and remain invisible to the employers you are targeting.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIERS -->
+<div class="full-sec" id="tiers">
+  <div class="sec">
+    <div class="rv" style="text-align:center;">
+      <span class="lbl">Choose your entry point</span>
+      <h2 class="large">The Level of Intervention<br><em>Your Situation Requires.</em></h2>
+      <p style="font-size:14px;color:var(--muted);max-width:500px;margin:0 auto;margin-top:12px;">Different problems. Different tiers. Do not purchase more than your current situation requires.</p>
+    </div>
+    <div class="tiers-grid rv2">
+      <div class="tier">
+        <div class="t-n">01</div>
+        <div class="t-badge">Invisible → Visible</div>
+        <div class="t-name">The Signal Kit</div>
+        <div class="t-desc">Sending applications and receiving no responses. Your signal is broken at the surface level. Fix your resume and LinkedIn in 48 hours.</div>
+        <div class="t-price"><sup>₹</sup>999</div>
+        <div class="t-freq">ONE-TIME · INSTANT DOWNLOAD</div>
+        <ul class="t-items">
+          <li>Resume Mastery PDF — 10 ATS rules and finance-specific bullet rewrites</li>
+          <li>Hiring Code PDF — documented filter criteria from inside the process</li>
+          <li>LinkedIn headline and About section formula</li>
+          <li>50 top ATS keywords for finance and corporate roles</li>
+          <li>10-point pre-submission checklist</li>
+          <li>ATS Frameworks</li>
+        </ul>
+        <button class="t-btn" onclick="openM('signal')">Get Signal Kit — ₹999</button>
+      </div>
+      <div class="tier feat">
+        <div class="t-n">02</div>
+        <div class="t-badge">Getting Calls → Getting Offers</div>
+        <div class="t-name">Career Accelerator</div>
+        <div class="t-desc">Getting callbacks but not converting them. This closes the full gap — from first call to signed offer at the salary your experience warrants.</div>
+        <div class="t-price"><sup>₹</sup>2,499</div>
+        <div class="t-freq">ONE-TIME · INSTANT DOWNLOAD</div>
+        <ul class="t-items">
+          <li>Everything in Signal Kit</li>
+          <li>India Salary Gap Report 2025 — benchmarks by role, city, company type</li>
+          <li>Career Mastery Excel System — 14 structured modules</li>
+          <li>100+ direct recruiter contacts with outreach scripts</li>
+          <li>20 interview questions with complete answer frameworks</li>
+          <li>7 salary negotiation scripts — written for Indian offer conversations</li>
+          <li>Firm-specific interview guides</li>
+          <li>GCC targeting strategy and direct portal access list</li>
+          <li>30-day structured action calendar</li>
+        </ul>
+        <button class="t-btn" onclick="openM('accelerator')">Get Accelerator — ₹2,499</button>
+      </div>
+      <div class="tier">
+        <div class="t-n">03</div>
+        <div class="t-badge">Stuck → Placed</div>
+        <div class="t-name">Mastery + Community</div>
+        <div class="t-desc">Personal feedback, live sessions, and a closed cohort of peers at the same stage. Limited to 20 participants per cohort.</div>
+        <div class="t-price"><sup>₹</sup>6,999</div>
+        <div class="t-freq">COHORT-BASED · 20 SEATS MAXIMUM</div>
+        <ul class="t-items">
+          <li>Everything in Career Accelerator</li>
+          <li>Personal resume audit — written, detailed, 48-hour turnaround</li>
+          <li>LinkedIn profile written feedback</li>
+          <li>4 live group Q&A sessions — 60 minutes each</li>
+          <li>Private cohort group — capped at 20 participants</li>
+          <li>Placement tracking and structured accountability</li>
+          <li>All future updates included permanently</li>
+        </ul>
+        <button class="t-btn" onclick="openM('mastery')">Join Cohort — ₹6,999</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="full-sec auth-bg" id="faq">
+  <div class="sec">
+    <div class="rv" style="text-align:center;">
+      <span class="lbl">Every question</span>
+      <h2>Answered Directly.</h2>
+    </div>
+    <div class="faq-wrap rv2">
+      <div class="fi"><div class="fq" onclick="toggleFaq(this)"><span class="fq-t">Who is Career Mastery built for?</span><span class="fq-ic">+</span></div><div class="fa">Finance professionals, audit professionals, FP&A specialists, corporate finance analysts, MBAs, CAs, and business graduates in India with 0–10 years of professional experience. If you are targeting roles at large MNCs, GCCs, consulting firms, or corporate employers and are not receiving the response rate your experience warrants — this system is designed for your exact situation.</div></div>
+      <div class="fi"><div class="fq" onclick="toggleFaq(this)"><span class="fq-t">What is physically included after purchase?</span><span class="fq-ic">+</span></div><div class="fa">The Resume Mastery PDF. The Hiring Code PDF. The India Salary Gap Report 2025. The Career Mastery Excel System (14 structured modules). The Recruiter Database — 100+ direct contacts with outreach scripts. The ATS and Interview Frameworks. All content is delivered digitally — PDFs and one Excel workbook — accessible immediately after payment confirmation.</div></div>
+      <div class="fi"><div class="fq" onclick="toggleFaq(this)"><span class="fq-t">Do I need special software or a subscription?</span><span class="fq-ic">+</span></div><div class="fa">Microsoft Excel or Google Sheets for the workbook. A standard PDF reader for the documents. Nothing else. No app, no platform login, no recurring subscription. You receive the files. They are yours permanently.</div></div>
+      <div class="fi"><div class="fq" onclick="toggleFaq(this)"><span class="fq-t">Why is the Mastery tier limited to 20 seats?</span><span class="fq-ic">+</span></div><div class="fa">Because the personal resume audit and LinkedIn profile feedback included in Tier 3 are conducted personally — not by an automated system. 20 participants is the maximum that allows each person to receive substantive, specific written feedback within the committed 48-hour turnaround window. When the cohort reaches capacity, it closes. The following cohort opens six to eight weeks later.</div></div>
+      <div class="fi"><div class="fq" onclick="toggleFaq(this)"><span class="fq-t">What is the payment and delivery process?</span><span class="fq-ic">+</span></div><div class="fa">Secure checkout via Razorpay — UPI, all major cards, net banking, and wallets accepted. Your download link is delivered to your email within two minutes of confirmed payment. All purchases are final. If you encounter a specific issue with the content or delivery, contact directly and it will be resolved.</div></div>
+      <div class="fi"><div class="fq" onclick="toggleFaq(this)"><span class="fq-t">I am not specifically in finance. Will this apply to my situation?</span><span class="fq-ic">+</span></div><div class="fa">The resume structure, ATS formatting, LinkedIn optimisation, and salary negotiation modules are applicable across professional roles. The salary benchmarks, recruiter database, and firm-specific guides are oriented toward finance and corporate functions in India. Tiers 1 and 2 deliver substantive value for most white-collar professional roles.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-bg full-sec" id="quiz">
+  <div class="sec">
+    <div class="quiz-wrap">
+      <div class="rv" style="text-align:center;">
+        <span class="lbl">Free diagnostic</span>
+        <h2>Your Underestimation Score.</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:10px;">Five questions. 90 seconds. See exactly where your signal is breaking down.</p>
+      </div>
+      <div class="quiz-card rv2">
+        <div id="qForm">
+          <div class="q-step"><div class="q-num">01 / 05</div><div class="q-text">How many job applications in the last 60 days?</div><div class="q-opts"><button class="q-opt" data-q="1" data-v="5" onclick="sel(this)">0 – 5</button><button class="q-opt" data-q="1" data-v="15" onclick="sel(this)">6 – 15</button><button class="q-opt" data-q="1" data-v="25" onclick="sel(this)">16 – 30</button><button class="q-opt" data-q="1" data-v="35" onclick="sel(this)">30+</button></div></div>
+          <div class="q-step"><div class="q-num">02 / 05</div><div class="q-text">How many screening calls or interview invites did you receive?</div><div class="q-opts"><button class="q-opt" data-q="2" data-v="0" onclick="sel(this)">None</button><button class="q-opt" data-q="2" data-v="10" onclick="sel(this)">1 – 2</button><button class="q-opt" data-q="2" data-v="20" onclick="sel(this)">3 – 5</button><button class="q-opt" data-q="2" data-v="35" onclick="sel(this)">More than 5</button></div></div>
+          <div class="q-step"><div class="q-num">03 / 05</div><div class="q-text">How would you describe your LinkedIn profile right now?</div><div class="q-opts"><button class="q-opt" data-q="3" data-v="0" onclick="sel(this)">Basically empty</button><button class="q-opt" data-q="3" data-v="10" onclick="sel(this)">Has my work history</button><button class="q-opt" data-q="3" data-v="20" onclick="sel(this)">Reasonably complete</button><button class="q-opt" data-q="3" data-v="35" onclick="sel(this)">Optimised and active</button></div></div>
+          <div class="q-step"><div class="q-num">04 / 05</div><div class="q-text">Have you ever negotiated a salary offer?</div><div class="q-opts"><button class="q-opt" data-q="4" data-v="0" onclick="sel(this)">Never — I accept what's offered</button><button class="q-opt" data-q="4" data-v="10" onclick="sel(this)">Once, felt uncomfortable</button><button class="q-opt" data-q="4" data-v="20" onclick="sel(this)">A couple of times</button><button class="q-opt" data-q="4" data-v="35" onclick="sel(this)">Yes, I know how to do it</button></div></div>
+          <div class="q-step"><div class="q-num">05 / 05</div><div class="q-text">Do you have direct contacts at any of your target companies?</div><div class="q-opts"><button class="q-opt" data-q="5" data-v="0" onclick="sel(this)">No contacts inside</button><button class="q-opt" data-q="5" data-v="10" onclick="sel(this)">A few LinkedIn connections</button><button class="q-opt" data-q="5" data-v="20" onclick="sel(this)">Some warm contacts</button><button class="q-opt" data-q="5" data-v="35" onclick="sel(this)">Strong network inside</button></div></div>
+          <button class="q-submit" onclick="calc()">Calculate My Score →</button>
+        </div>
+        <div class="q-result" id="qResult">
+          <div class="r-score" id="rScore">—</div>
+          <div class="r-verdict" id="rVerdict">—</div>
+          <div class="r-rows">
+            <div class="r-row"><span class="r-row-l">Application response rate</span><span class="r-row-v" id="rr1">—</span></div>
+            <div class="r-row"><span class="r-row-l">LinkedIn signal strength</span><span class="r-row-v" id="rr2">—</span></div>
+            <div class="r-row"><span class="r-row-l">Negotiation readiness</span><span class="r-row-v" id="rr3">—</span></div>
+            <div class="r-row"><span class="r-row-l">Network access level</span><span class="r-row-v" id="rr4">—</span></div>
+            <div class="r-gap-row"><span class="r-gap-l">Estimated annual salary gap</span><span class="r-gap-v" id="rr5">—</span></div>
+          </div>
+          <button class="q-submit" onclick="openM('accelerator')">Close the Gap — From ₹999 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<section class="final-sec">
+  <div style="position:relative;z-index:1;">
+    <span class="lbl" style="display:flex;justify-content:center;">The decision</span>
+    <h2 class="large" style="font-style:italic;background:linear-gradient(110deg,var(--gold) 0%,var(--gold) 28%,#fff 44%,#fff 56%,var(--gold) 72%,var(--gold) 100%);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shine 3.2s linear infinite;">Stop being underestimated.</h2>
+    <p>The gap between what you are worth and what you are paid is not about skill. It is about signal, visibility, and access. All three are fixable. All three are inside Career Mastery.</p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="openM('accelerator')">
+        Get Career Mastery — From ₹999
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="go('quiz')">Take the free quiz first</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Career Mastery</div>
+  <div class="fc">© 2025 · All rights reserved · Secure checkout via Razorpay</div>
+</footer>
+
+<!-- STICKY -->
+<div class="sticky" id="sticky">
+  <div class="sticky-msg">The gap between what you are worth and what you are paid is not about skill. It is about <em>signal.</em></div>
+  <div class="sticky-r">
+    <button class="btn-ghost" style="padding:9px 20px;font-size:12px;" onclick="go('tiers')">Compare tiers</button>
+    <button class="nav-btn" onclick="openM('accelerator')">Get Access</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mbg" id="mbg" onclick="bgC(event)">
+  <div class="modal">
+    <button class="mcl" onclick="closeM()">×</button>
+    <div id="mf">
+      <span class="m-tag" id="mtag">Career Accelerator</span>
+      <div class="m-title">Get Instant Access</div>
+      <div class="m-price" id="mp"><sup>₹</sup>2,499</div>
+      <div class="frow"><label class="flbl">Full Name</label><input class="finp" id="fn" type="text" placeholder="Your name"></div>
+      <div class="frow"><label class="flbl">Email Address</label><input class="finp" id="fe" type="email" placeholder="you@email.com"></div>
+      <div class="frow"><label class="flbl">Phone Number</label><input class="finp" id="fph" type="tel" placeholder="+91 98765 43210"></div>
+      <div class="frow">
+        <label class="flbl">Coupon Code</label>
+        <div class="crow"><input class="finp" id="fc2" placeholder="UNDERESTIMATED"><button class="cbtn" onclick="applyC()">Apply</button></div>
+        <div class="cok" id="cok">✓ Discount applied</div>
+      </div>
+      <div class="tot-row"><span>Total</span><span id="tot">₹2,499</span></div>
+      <button class="pay-btn" id="paybtn" onclick="pay()">Pay via Razorpay →</button>
+      <div class="trust-row"><span>🔒 SECURE</span><span>📧 INSTANT DELIVERY</span><span>UPI · CARDS · NET BANKING</span></div>
+    </div>
+    <div class="sv" id="msv">
+      <div class="sv-ico">◈</div>
+      <div class="sv-title">Access Confirmed.</div>
+      <div class="sv-body">Your download link has been sent to <strong id="sem" style="color:rgba(255,255,255,.85)"></strong>.<br>It arrives within two minutes.<br><br><em style="color:var(--gold)">Stop being underestimated.</em></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+setInterval(()=>{rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';},14);
+
+// NAV
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('solid',scrollY>60);
+  document.getElementById('sticky').classList.toggle('on',scrollY>900);
+});
+
+// REVEALS
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.08});
+document.querySelectorAll('.rv,.rv2,.rv3').forEach(el=>io.observe(el));
+
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleFaq(el){el.closest('.fi').classList.toggle('open');}
+function toggleObj(el){el.closest('.oi').classList.toggle('open');}
+
+// QUIZ
+const A={};
+function sel(btn){
+  const q=btn.dataset.q;
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  A[q]=parseInt(btn.dataset.v);
+}
+function calc(){
+  if(Object.keys(A).length<5){alert('Please answer all 5 questions.');return;}
+  const raw=Object.values(A).reduce((a,b)=>a+b,0);
+  const score=Math.round((raw/175)*100);
+  const verdict=score<30?'Severely underestimated. Multiple critical signal gaps identified.'
+    :score<50?'Significantly underestimated. Structural issues in resume and LinkedIn signal.'
+    :score<70?'Moderately underestimated. Negotiation and network access are the primary gaps.'
+    :'Mildly underestimated. Refinement in negotiation will close the remaining gap.';
+  const gap=score<30?'₹5 – 8 Lakhs':score<50?'₹3 – 5 Lakhs':score<70?'₹1.5 – 3 Lakhs':'₹50K – 1.5 Lakhs';
+  document.getElementById('rScore').textContent=score;
+  document.getElementById('rVerdict').textContent=verdict;
+  document.getElementById('rr1').textContent=A[2]<=10?'Critical — below 5%':'Needs improvement';
+  document.getElementById('rr2').textContent=A[3]<=10?'Weak — not attracting outreach':'Partial signal';
+  document.getElementById('rr3').textContent=A[4]<=10?'Not ready — no framework':'Early stage';
+  document.getElementById('rr4').textContent=A[5]<=10?'No direct access':'Limited access';
+  document.getElementById('rr5').textContent=gap;
+  document.getElementById('qForm').style.display='none';
+  document.getElementById('qResult').style.display='block';
+}
+
+// MODAL
+const P={signal:{tag:'The Signal Kit',price:'₹999',amt:999},accelerator:{tag:'Career Accelerator',price:'₹2,499',amt:2499},mastery:{tag:'Mastery + Community',price:'₹6,999',amt:6999}};
+let tier='accelerator',disc=false;
+function openM(t){
+  tier=t;disc=false;
+  const p=P[t];
+  document.getElementById('mtag').textContent=p.tag;
+  document.getElementById('mp').innerHTML=`<sup>₹</sup>${p.price.replace('₹','')}`;
+  document.getElementById('tot').textContent=p.price;
+  document.getElementById('cok').style.display='none';
+  document.getElementById('mf').style.display='block';
+  document.getElementById('msv').style.display='none';
+  const btn=document.getElementById('paybtn');
+  btn.textContent='Pay via Razorpay →';btn.disabled=false;
+  document.getElementById('mbg').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeM(){document.getElementById('mbg').classList.remove('on');document.body.style.overflow='';}
+function bgC(e){if(e.target===document.getElementById('mbg'))closeM();}
+function applyC(){
+  const c=document.getElementById('fc2').value.trim().toUpperCase();
+  if(!disc&&(c==='UNDERESTIMATED'||c==='CAREER10')){
+    disc=true;
+    const save=Math.round(P[tier].amt*.1);
+    document.getElementById('tot').textContent='₹'+(P[tier].amt-save).toLocaleString('en-IN');
+    const ok=document.getElementById('cok');ok.style.display='block';
+    ok.textContent=`✓ ₹${save} discount applied`;
+  }
+}
+async function pay(){
+  const n=document.getElementById('fn').value.trim();
+  const e=document.getElementById('fe').value.trim();
+  const ph=document.getElementById('fph').value.trim();
+  if(!n){alert('Please enter your name.');return;}
+  if(!e.includes('@')){alert('Please enter a valid email address.');return;}
+  if(ph.replace(/\D/g,'').length<10){alert('Please enter a valid phone number.');return;}
+  // RAZORPAY — uncomment when key is ready:
+  // const p=P[tier];const amt=disc?p.amt-Math.round(p.amt*.1):p.amt;
+  // new window.Razorpay({key:"YOUR_KEY",amount:amt*100,currency:"INR",name:"Career Mastery",
+  //   description:p.tag,prefill:{name:n,email:e,contact:ph},theme:{color:"#BF8C3A"},
+  //   handler:()=>showSv(e)}).open();
+  const btn=document.getElementById('paybtn');
+  btn.textContent='Processing...';btn.disabled=true;
+  await new Promise(r=>setTimeout(r,1200));
+  showSv(e);
+}
+function showSv(email){
+  document.getElementById('mf').style.display='none';
+  document.getElementById('msv').style.display='block';
+  document.getElementById('sem').textContent=email;
+}
+</script>
+</body>
+</html>
